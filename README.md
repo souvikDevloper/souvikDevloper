@@ -1,99 +1,79 @@
-# Hi, I'm Souvik Ghosh 👋
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/hero-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/hero-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/hero-dark.svg">
+  <img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/hero-light.svg" width="100%" alt="Souvik Ghosh, drawn as a KV cache: every slot fills, then everything but the name is evicted. I work on what LLMs should remember, and what they can forget.">
+</picture>
 
-**Systems & backend engineer** — I build low-level infrastructure from scratch: consensus protocols, LLM inference servers, and distributed tracing platforms. Currently pursuing a B.Tech in Computer Science at **IIEST Shibpur** (CGPA 8.67, expected 2027) and interning as a **Software Engineering Intern at Accenture**.
+I'm a final-year Computer Science student at **IIEST Shibpur**, class of 2027. I build LLM inference and distributed systems, and I fix bugs in the ones everybody uses. I'm looking for 2027 new grad roles in **software, ML systems and research**.
 
-I like problems where correctness and performance both matter — the kind you validate with fault injection and benchmark under load.
+<a href="https://www.linkedin.com/in/souvikdev"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/linkedin.svg" height="40" alt="Connect on LinkedIn"></a>
+<a href="mailto:ghoshsouvik9433@gmail.com"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/email.svg" height="40" alt="Email me"></a>
 
----
+## Things I built
 
-### 🔧 What I work on
-
-- **Distributed systems** — Raft consensus, quorum replication, linearizable reads
-- **AI infrastructure** — transformer inference, PagedAttention KV-caches, CUDA/Triton kernels
-- **Observability** — OpenTelemetry ingestion, tail-based sampling, high-throughput storage
-- **Backend & cloud** — Go, Python, Java services on OCI/AWS/GCP with real SLOs
-
----
-
-### 🚀 Featured Projects
-
-**[RaftKV](https://github.com/souvikDevloper/RaftKV) — Distributed Key-Value Store** · `Go · Raft · gRPC · BoltDB · Docker`
-Implemented the Raft consensus protocol from scratch: leader election, log replication, snapshotting, and a durable BoltDB write-ahead log. Lease-based linearizable reads tolerating ⌊(N−1)/2⌋ node failures, validated across 50+ fault scenarios with a Jepsen-style checker — zero safety violations. **51.2K ops/sec, 1.63 ms p99** on a 5-node cluster (YCSB-C).
-
-**[InferEngine](https://github.com/souvikDevloper/InferEngine) — LLM Inference Server** · `Python · PyTorch · CUDA · Triton`
-OpenAI-compatible transformer inference server with continuous batching, streaming generation, and a PagedAttention-style KV-cache. Scheduler dynamically merges prefill/decode phases; custom Triton fused-QKV kernel. **Within 1.18% of vLLM throughput** on Qwen2.5-7B (A100) — 975.8 vs 987.4 tok/s at comparable p99 latency.
-
-**[TraceFlow](https://github.com/souvikDevloper/TraceFlow) — Observability & Tracing Platform** · `Go · OpenTelemetry · gRPC · ClickHouse`
-OpenTelemetry-compatible trace ingestion backend with W3C context propagation and batched ClickHouse persistence. Tail-based sampling keeps 100% of error/slow traces while dropping 93.76% of healthy traffic. **128.8K spans/sec, 99.12% delivery**, and **9 ms p99** trace-by-ID lookups over a 30M-span dataset.
-
----
-
-### 🌐 Open Source
-
-I contribute upstream to the infrastructure projects I work with — **34+ repositories** across production orgs including **[@NVIDIA](https://github.com/NVIDIA)**, **[@nytimes](https://github.com/nytimes)**, and **[@earendil-works](https://github.com/earendil-works)**. My activity skews toward real engineering work: ~49% commits, ~27% code review, ~20% pull requests.
-
-Notable contributions:
-
-- **[NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw)** — secure agent runtime on NVIDIA OpenShift
-- **cv/mcs** and **cv/go-inflect** — plus 30+ other upstream repos
-- AI-infra I build against and contribute to: **[vLLM](https://github.com/vllm-project/vllm)**, **[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)**, **[Chroma](https://github.com/chroma-core/chroma)**
-
----
-
-### 🧪 More projects
-
-- **[Distributed_LRU_Cache](https://github.com/souvikDevloper/Distributed_LRU_Cache)** — distributed LRU cache · `Python`
-- **[tsdb_project](https://github.com/souvikDevloper/tsdb_project)** — a time-series database · `Python`
-- **[code-review-assistant](https://github.com/souvikDevloper/code-review-assistant)** — automated code review tooling · `Python`
-- **[AI-interview-simulator](https://github.com/souvikDevloper/AI-interview-simulator)** — voice-interactive interview coaching (basis for my IEEE paper) · `JavaScript`
-- **[Code_Summarizer_AI](https://github.com/souvikDevloper/Code_Summarizer_AI)** — LLM-powered code summarization · `JavaScript`
-- **[Cloud_data_lake](https://github.com/souvikDevloper/Cloud_data_lake)** — cloud data-lake pipeline
-
----
-
-### 🧩 Tech Stack
-
-**Languages** — Python · Go · C++ · Java · SQL · TypeScript · JavaScript
-**Backend** — FastAPI · Node.js · Express · Django · gRPC · REST
-**Systems & AI Infra** — CUDA · Triton · PostgreSQL · Redis · Prometheus · Linux
-**Cloud & Data** — AWS · Azure · GCP · OCI · PySpark
-**DevOps** — Docker · Kubernetes · GitHub Actions · PyTest · Jest
-
----
-
-### 🏆 Competitive Programming
-
-- **Codeforces Master** · **CodeChef 4★** · **LeetCode Guardian**
-- **2,500+** problems solved across platforms
-
----
-
-### 📄 Research
-
-**Voice-Interactive Interview Coaching with Hybrid RAG and STAR-Based Feedback**
-S. Ghosh, S. Maity (Supervisor: Dr. Tamal Pal, IIEST Shibpur) — *under review at IEEE Transactions on Artificial Intelligence.*
-
----
-
-### 📊 GitHub
-
-![Followers](https://img.shields.io/github/followers/souvikDevloper?label=Followers&style=flat)
-![Stars](https://img.shields.io/github/stars/souvikDevloper?label=Stars&style=flat)
-![Profile views](https://komarev.com/ghpvc/?username=souvikDevloper&label=Profile%20views&color=0e75b6&style=flat)
-
-<!-- Auto-generated by the lowlighter/metrics GitHub Action (.github/workflows/metrics.yml). Renders once the workflow has run at least once. -->
-![Metrics](./github-metrics.svg)
-
-<!-- Classic stats cards below. They work when GitHub's public stats service isn't rate-limited — uncomment to use:
-<p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=souvikDevloper&show_icons=true&hide_border=true&count_private=true" alt="GitHub stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=souvikDevloper&layout=compact&hide_border=true&langs_count=8" alt="Top languages" />
+<p align="center">
+<a href="https://github.com/souvikDevloper/RaftKV"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/raftkv.svg" width="412" alt="RaftKV: a key-value store in Go, with Raft written from scratch. 51.2K reads a second at 1.63 ms p99 on five nodes."></a>
+<a href="https://github.com/souvikDevloper/InferEngine"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/inferengine.svg" width="412" alt="InferEngine: an OpenAI-compatible LLM server. Its vLLM-backed path keeps 98.8% of raw vLLM throughput on an A100."></a>
+<a href="https://github.com/souvikDevloper/TraceFlow"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/traceflow.svg" width="412" alt="TraceFlow: a tracing backend that keeps every slow or failed request and samples the rest. Takes in 128.8K spans a second."></a>
+<a href="https://github.com/souvikDevloper/kvbridge"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/kvbridge.svg" width="412" alt="KVBridge: moves a small model's KV cache into a bigger one, 3x faster than prefill. Its own quality gates still say no."></a>
+<a href="https://github.com/souvikDevloper/nightjar"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/nightjar.svg" width="412" alt="Nightjar: AI agents that moved 69 test files from Jest to Vitest alone in six hours, and refused the 6 they couldn't prove."></a>
+<a href="https://github.com/souvikDevloper/chaar-minute"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/chaar-minute.svg" width="412" alt="Chaar Minute: when a heart stops, it finds the trained neighbour who can walk there first. Real SOS to alert in 0.5 seconds."></a>
 </p>
--->
 
----
+<details>
+<summary><b>How I measured these numbers</b></summary>
+<br>
 
-### 📫 Reach me
+| Project | Result | Setup |
+|---|---|---|
+| [RaftKV](https://github.com/souvikDevloper/RaftKV#verified-performance) | 51,151 reads/s, 1.63 ms p99 | YCSB workload C (read-only), five durable nodes on one laptop |
+| [InferEngine](https://github.com/souvikDevloper/InferEngine#verified-benchmark) | 975.8 tok/s against 987.4 for vLLM alone | Qwen2.5-7B on an A100, `vllm bench serve`, same GPU and requests |
+| [TraceFlow](https://github.com/souvikDevloper/TraceFlow#verified-performance) | 128,833 spans/s, 99.12% delivered | OpenTelemetry `telemetrygen` over gRPC for 10 seconds |
+| [KVBridge](https://github.com/souvikDevloper/kvbridge/blob/main/docs/PAPER.md) | 3.07x faster than prefill | Qwen3 0.6B to 1.7B on a T4. It failed both quality gates, so I don't claim it is ready to serve |
+| [Nightjar](https://github.com/souvikDevloper/nightjar/blob/main/runs/2026-12-23/report.md) | 69 merged, 6 refused, 6 h 6 min, $3.43 | One unattended run on a fork of react-hook-form |
+| [Chaar Minute](https://github.com/souvikDevloper/chaar-minute) | 0.45 s and 0.50 s | Two real SOS presses on the [live app](https://d25i0i5c2snk7t.cloudfront.net) |
 
-- 📧 ghoshsouvik9433@gmail.com
-- 💻 [GitHub](https://github.com/souvikDevloper) &nbsp;·&nbsp; 💼 [LinkedIn](https://www.linkedin.com/in/souvikdev) &nbsp;·&nbsp; 🧑‍💻 [Codeforces](https://codeforces.com/profile/dumb_god) &nbsp;·&nbsp; 🍳 [CodeChef](https://www.codechef.com/users/dump_god) &nbsp;·&nbsp; 🟨 [LeetCode](https://leetcode.com/u/souvikdevloper/)
+</details>
+
+## Code I got merged
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/upstream-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/upstream-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/upstream-dark.svg">
+  <img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/upstream-light.svg" width="100%" alt="Merged pull requests: 1 in PyTorch, 4 in NVIDIA NemoClaw, 2 in DuckDB, 1 in Grafana.">
+</picture>
+
+| | What I fixed |
+|---|---|
+| **PyTorch** | An out-of-bounds memory write in `repeat_interleave`, on CPU and CUDA ([#188971](https://github.com/pytorch/pytorch/pull/188971)) |
+| **NVIDIA NemoClaw** | Test runs that couldn't tell a real failure from a machine out of memory or disk ([#7168](https://github.com/NVIDIA/NemoClaw/pull/7168)), and three more ([#7466](https://github.com/NVIDIA/NemoClaw/pull/7466), [#8535](https://github.com/NVIDIA/NemoClaw/pull/8535), [#9101](https://github.com/NVIDIA/NemoClaw/pull/9101)) |
+| **DuckDB** | Parquet filters that skipped rows holding a matching NaN ([#23944](https://github.com/duckdb/duckdb/pull/23944)), and JSON output for nested VARIANT values ([#23765](https://github.com/duckdb/duckdb/pull/23765)) |
+| **Grafana** | MySQL query tags that were stripped before reaching the database ([#127894](https://github.com/grafana/grafana/pull/127894)) |
+
+In review: a GPU barrier race in [FlashInfer](https://github.com/flashinfer-ai/flashinfer/pull/4131) and a faster FP8 path in [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM/pull/15928).
+
+## Competitive programming
+
+<p align="center">
+<a href="https://leetcode.com/u/souvikdevloper/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/leetcode-dark.svg"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/leetcode-light.svg" width="270" alt="LeetCode Guardian, rating 2,824, ranked 341st of 897,632, top 0.04%"></picture></a>
+<a href="https://codeforces.com/profile/hpqclab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/codeforces-dark.svg"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/codeforces-light.svg" width="270" alt="Codeforces Grandmaster, rating 2,599"></picture></a>
+<a href="https://www.codechef.com/users/dump_god"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/codechef-dark.svg"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/codechef-light.svg" width="270" alt="CodeChef 6-star, peak rating 2,307, 48th in India"></picture></a>
+</p>
+
+Ratings as of 26 December 2026.
+
+## Research and experience
+
+- **Amazon ML Challenge 2026.** Top 10 team in India. We matched 10M messy business records to 1.7M real businesses and scored 0.9905 on the public leaderboard.
+- **Accenture, May to July 2026.** Software Engineering Intern. I built supplier-onboarding services in Java and Spring Boot that handle 1M messages a day.
+- **KV-cache eviction in reasoning models.** Which tokens a model can drop while it thinks. Paper in preparation.
+- **AI feedback on speech.** How an AI coach should respond when speech recognition gets a word wrong. Study in preparation.
+
+## Toolbox
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/toolbox-narrow.svg">
+  <img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/toolbox.svg" width="100%" alt="Product: TypeScript, React, Node.js, Java, Spring Boot, FastAPI. Cloud: AWS Lambda, Step Functions, Bedrock, DynamoDB, Docker. Systems: Go, gRPC, Raft, ClickHouse, PostgreSQL, Redis, OpenTelemetry. Models: Python, PyTorch, Transformers, vLLM, LoRA, RAG, LightGBM. GPU: CUDA, Triton, C++, KV caching, continuous batching.">
+</picture>
