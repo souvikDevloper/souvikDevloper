@@ -7,8 +7,8 @@
 
 I'm a final-year Computer Science student at **IIEST Shibpur**, class of 2027. I build LLM inference and distributed systems, and I fix bugs in the ones everybody uses. I'm looking for new grad roles in **software, ML systems and research**.
 
-<a href="https://www.linkedin.com/in/souvikdev"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/linkedin.svg" height="40" alt="Connect on LinkedIn"></a>
-<a href="mailto:ghoshsouvik9433@gmail.com"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/email.svg" height="40" alt="Email me"></a>
+<a href="https://www.linkedin.com/in/souvikdev"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/linkedin.svg" height="38" alt="Connect on LinkedIn"></a>
+<a href="mailto:ghoshsouvik9433@gmail.com"><img src="https://raw.githubusercontent.com/souvikDevloper/souvikDevloper/main/assets/email.svg" height="38" alt="Email me"></a>
 
 ## Merged upstream
 
