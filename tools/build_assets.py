@@ -208,7 +208,7 @@ def hero(name, w, h, L):
             b.append(text(repo, x, L["repo_y"], size, CREAM, "display"))
             x += rw + gap
     svg(name, w, h, "".join(b), "".join(css),
-        "Souvik Ghosh. LLM inference and distributed systems. Codeforces Grandmaster 2,599, LeetCode 2,824, "
+        "Souvik Ghosh. I build and fix the systems LLMs run on. Codeforces Grandmaster 2,599, LeetCode 2,824, "
         "CodeChef 2,307. Code merged in PyTorch, NVIDIA NemoClaw, DuckDB and Grafana.", L["radius"])
 
 
@@ -223,8 +223,8 @@ HERO_WIDE = dict(
         dict(key="codechef", x=(860, 1108), left=600, valley=(1184, 380), right=400, fill=DEEP,
              value="2,307", label="CodeChef 6-star", tag=(1072, 366, "end")),
     ],
-    tag_size=(34, 19), name=108, name_y=(138, 235), role_size=27,
-    role=[("LLM inference and", 290), ("distributed systems", 323)], pill=(56, 350, 20),
+    tag_size=(34, 19), name=108, name_y=(138, 235), role_size=29,
+    role=[("I build and fix", 288), ("the systems LLMs run on.", 323)], pill=(56, 350, 20),
     band=542, merged_label=(56, 590), merged_size=19, note=(1144, 590), repo_size=31, repo_y=630, grid=None,
 )
 HERO_NARROW = dict(
@@ -238,24 +238,25 @@ HERO_NARROW = dict(
         dict(key="codechef", x=(360, 524), left=850, valley=(580, 690), right=700, fill=DEEP,
              value="2,307", label="CodeChef 6-star", tag=(566, 706, "end")),
     ],
-    tag_size=(36, 23), name=116, name_y=(140, 244), role_size=33,
-    role=[("LLM inference and", 304), ("distributed systems", 344)], pill=(36, 374, 26),
+    tag_size=(36, 23), name=116, name_y=(140, 244), role_size=35,
+    role=[("I build and fix", 303), ("the systems LLMs run on.", 345)], pill=(36, 374, 26),
     band=802, merged_label=(36, 858), merged_size=24, note=None, repo_size=31, repo_y=0,
     grid=[(36, 906), (222, 906), (36, 954), (222, 954)],
 )
 
 
 # ---------------------------------------------------------------- project cards
-CW, CH = 412, 258
+CW, CH = 412, 300
 
 
-def card(name, title, number, caption, blurb, art, css, alt, tint=NIGHT):
-    body = [f'<rect width="{CW}" height="{CH}" fill="{tint}"/>', art,
-            text(number, 22, 56, 40, CREAM, "display", track=-1)]
+def card(name, title, blurb, number, caption, art, css, alt):
+    """What it is, in one sentence. Then the number that proves it."""
+    body = [f'<rect width="{CW}" height="{CH}" fill="{NIGHT}"/>', art,
+            text(title, 24, 48, 28, CREAM, "display"),
+            paragraph(blurb, 24, 79, 17, SOFT, CW - 46, 23, max_lines=3),
+            text(number, 23, 232, 46, CREAM, "display", track=-1)]
     for i, line in enumerate(caption):
-        body.append(text(line, 23, 80 + i * 18, 14, SOFT, "body"))
-    body.append(text(title, 22, 188, 25, CREAM, "display"))
-    body.append(paragraph(blurb, 23, 213, 15, SOFT, CW - 44, 20, max_lines=2))
+        body.append(text(line, 24, 256 + i * 19, 14.5, SOFT, "body"))
     svg(name, CW, CH, "".join(body), css, alt, 16)
 
 
@@ -265,29 +266,28 @@ def infer_engine():
     colours = [CREAM, HAZE, CORAL, COBALT]
     art, css = [], ["@keyframes tok{0%,4%{opacity:.08}7%,86%{opacity:1}96%,100%{opacity:.08}}"
                     ".t{animation:tok 9s linear infinite}"]
-    x0, y0, step = 230, 24, 15
+    x0, y0, step = 238, 158, 15
     for lane in range(8):
         col, k = 0, lane
-        while col < 11:
-            run = min(rng.randint(3, 6), 11 - col)
+        while col < 10:
+            run = min(rng.randint(3, 6), 10 - col)
             for c in range(col, col + run):
-                art.append(f'<rect class="t" style="animation-delay:{c * .42 + lane * .05 - 9:.2f}s" x="{x0 + c * step}" '
+                art.append(f'<rect class="t" style="animation-delay:{c * .42 + lane * .05 - 4.4:.2f}s" x="{x0 + c * step}" '
                            f'y="{y0 + lane * step}" width="12" height="12" rx="2.5" fill="{colours[k % 4]}"/>')
             col += run
             k += rng.choice([1, 2, 3])
-    card("inferengine.svg", "InferEngine", "98.8%",
-         ["of raw vLLM throughput,", "through its vLLM gateway"],
-         "OpenAI-compatible LLM server with its own batching scheduler and KV-cache accounting.",
-         "".join(art), "".join(css),
-         "InferEngine, an OpenAI-compatible LLM server. Its vLLM gateway keeps 98.8% of raw vLLM throughput on an A100.")
+    card("inferengine.svg", "InferEngine",
+         "An LLM server that speaks OpenAI's API, with a batching scheduler I wrote.",
+         "98.8%", ["of raw vLLM speed, with", "vLLM running underneath"], "".join(art), "".join(css),
+         "InferEngine: an LLM server that speaks OpenAI's API. 98.8% of raw vLLM speed with vLLM running underneath.")
 
 
 def raft_kv():
     """Five nodes. The leader sends heartbeats, dies, and a follower takes over."""
-    cx, cy, r = 322, 86, 56
+    cx, cy, r = 318, 220, 54
     n = [(cx + r * math.sin(2 * math.pi * i / 5), cy - r * math.cos(2 * math.pi * i / 5)) for i in range(5)]
     css = ["@keyframes a{0%,44%{opacity:1}48%,96%{opacity:0}100%{opacity:1}}"
-           "@keyframes b{0%,50%{opacity:0}54%,94%{opacity:1}98%,100%{opacity:0}}"
+           "@keyframes b{0%,46%{opacity:0}50%,94%{opacity:1}98%,100%{opacity:0}}"
            ".a{animation:a 9s linear infinite}.b{opacity:0;animation:b 9s linear infinite}"]
     art = [f'<line x1="{n[i][0]:.1f}" y1="{n[i][1]:.1f}" x2="{n[j][0]:.1f}" y2="{n[j][1]:.1f}" stroke="{COBALT}" stroke-width="1.5"/>'
            for i in range(5) for j in range(i + 1, 5)]
@@ -300,17 +300,16 @@ def raft_kv():
             css.append(f"@keyframes {key}{{to{{transform:translate({dx:.1f}px,{dy:.1f}px)}}}}"
                        f".{key}{{animation:{key} 1.125s ease-in-out infinite}}")
             art.append(f'<g class="{cls}"><circle class="{key}" cx="{n[lead][0]:.1f}" cy="{n[lead][1]:.1f}" r="4" fill="{CREAM}"/></g>')
-    for i, (x, y) in enumerate(n):
-        art.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12.5" fill="{DEEP}" stroke="{HAZE}" stroke-width="2.5"/>')
+    for x, y in n:
+        art.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="{DEEP}" stroke="{HAZE}" stroke-width="2.5"/>')
     for i, cls in ((0, "a"), (2, "b")):
-        art.append(f'<circle class="{cls}" cx="{n[i][0]:.1f}" cy="{n[i][1]:.1f}" r="14" fill="{CORAL}"/>')
+        art.append(f'<circle class="{cls}" cx="{n[i][0]:.1f}" cy="{n[i][1]:.1f}" r="13.5" fill="{CORAL}"/>')
     x, y = n[0]
     art.append(f'<path class="b" d="M{x - 6:.1f} {y - 6:.1f}l12 12m0-12l-12 12" stroke="{CORAL}" stroke-width="3.5" stroke-linecap="round"/>')
-    card("raftkv.svg", "RaftKV", "51K/s",
-         ["reads at 1.63 ms p99, five", "durable nodes on one laptop"],
-         "Replicated key-value store in Go. Raft from scratch: elections, log, snapshots, crash recovery.",
-         "".join(art), "".join(css),
-         "RaftKV, a replicated key-value store in Go with Raft written from scratch. 51 thousand reads a second at 1.63 ms p99.")
+    card("raftkv.svg", "RaftKV",
+         "A database that keeps going when its leader dies. Raft from scratch, in Go.",
+         "51K/s", ["reads from a five-node", "cluster on one laptop"], "".join(art), "".join(css),
+         "RaftKV: a database that keeps going when its leader dies. Raft from scratch, in Go. 51 thousand reads a second.")
 
 
 def nightjar():
@@ -319,42 +318,120 @@ def nightjar():
     css = ["@keyframes on{0%{opacity:.1}3%,93%{opacity:1}100%{opacity:.1}}.f{animation:on 12s linear infinite both}"]
     art, k = [], 0
     for i in range(75):
-        x, y = 212 + (i % 15) * 12, 24 + (i // 15) * 24
+        x, y = 238 + (i % 15) * 10.2, 158 + (i // 15) * 24
         if i in refused:
-            art.append(f'<rect x="{x + 1:.1f}" y="{y + 1:.1f}" width="7" height="18" rx="2" fill="none" stroke="{CORAL}" stroke-width="2"/>')
+            art.append(f'<rect x="{x + .9:.1f}" y="{y + .9:.1f}" width="5.8" height="18.2" rx="1.8" fill="none" stroke="{CORAL}" stroke-width="1.8"/>')
         else:
-            art.append(f'<rect class="f" style="animation-delay:{k * .085 - 6.2:.2f}s" x="{x:.1f}" y="{y:.1f}" width="9" height="20" rx="2.5" fill="{CREAM}"/>')
+            art.append(f'<rect class="f" style="animation-delay:{k * .085 - 6.2:.2f}s" x="{x:.1f}" y="{y:.1f}" width="7.6" height="20" rx="2" fill="{CREAM}"/>')
             k += 1
-    card("nightjar.svg", "Nightjar", "69 of 75",
-         ["test files migrated, alone,", "in 6 hours, for $3.43"],
-         "AI agents that move tests from Jest to Vitest, and refuse any file they can't prove.",
-         "".join(art), "".join(css),
-         "Nightjar, AI agents that migrated 69 of 75 test files from Jest to Vitest in six unattended hours for 3.43 dollars.")
+    card("nightjar.svg", "Nightjar",
+         "AI agents that do the migration nobody wants to do, and refuse what they can't prove.",
+         "69 of 75", ["test files moved in 6 hours,", "alone, for $3.43"], "".join(art), "".join(css),
+         "Nightjar: AI agents that moved 69 of 75 test files from Jest to Vitest in six hours, alone, for 3.43 dollars.")
 
 
 def chaar_minute():
     """An SOS goes out; the neighbour who can walk there first starts walking."""
-    css = ["@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.7);opacity:0}}"
+    css = ["@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.5);opacity:0}}"
            "@keyframes walk{0%,12%{stroke-dashoffset:1}62%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}"
            ".ring{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}"
            ".walk{stroke-dasharray:1;animation:walk 8s ease-in-out -5s infinite}"]
-    street = f'stroke="{DEEP}" stroke-width="9" stroke-linecap="square"'
-    art = [f'<path fill="none" {street} d="M220 46H412M220 104H412M220 146H412M236 0V146M292 0V146M348 0V146M394 0V146M292 104L240 146"/>']
-    sos, who = (370, 46), (236, 128)
+    art = ['<clipPath id="map"><path d="M232 162a16 16 0 0 1 16-16H412V300H232z"/></clipPath><g clip-path="url(#map)">'
+           f'<rect x="232" y="146" width="180" height="154" fill="{DEEP}" opacity=".55"/>'
+           f'<path fill="none" stroke="{NIGHT}" stroke-width="9" d="M232 186H412M232 232H412M232 276H412M262 146V300M312 146V300M362 146V300M312 232L262 276"/>']
+    sos, who = (362, 186), (262, 262)
     art.append(f'<path class="walk" pathLength="1" fill="none" stroke="{CREAM}" stroke-width="5" stroke-linejoin="round" '
-               f'd="M{who[0]} {who[1]}V104H292V46H{sos[0]}"/>')
-    for x, y in ((394, 124), (264, 146), (320, 104)):
+               f'd="M{who[0]} {who[1]}V232H312V186H{sos[0]}"/>')
+    for x, y in ((362, 254), (312, 276), (396, 232)):
         art.append(f'<circle cx="{x}" cy="{y}" r="6" fill="{NIGHT}" stroke="{HAZE}" stroke-width="2.5"/>')
     for d in (0, .8, 1.6):
         art.append(f'<circle class="ring" style="animation-delay:-{d}s" cx="{sos[0]}" cy="{sos[1]}" r="15" fill="none" stroke="{CORAL}" stroke-width="2.5"/>')
     art.append(f'<circle cx="{sos[0]}" cy="{sos[1]}" r="13" fill="{CORAL}"/>'
                f'<path d="M{sos[0]} {sos[1] - 6}v12m-6-6h12" stroke="{CREAM}" stroke-width="3.5" stroke-linecap="round"/>'
-               f'<circle cx="{who[0]}" cy="{who[1]}" r="9" fill="{CREAM}"/>')
-    card("chaar-minute.svg", "Chaar Minute", "0.5 s",
-         ["from SOS to the nearest", "trained neighbour's phone"],
-         "When a heart stops, it finds who can walk there first, while a Hindi voice coaches CPR.",
-         "".join(art), "".join(css),
-         "Chaar Minute, a live app that alerts the nearest CPR-trained neighbour half a second after an SOS.")
+               f'<circle cx="{who[0]}" cy="{who[1]}" r="9" fill="{CREAM}"/></g>')
+    card("chaar-minute.svg", "Chaar Minute",
+         "When a heart stops, it finds the trained neighbour who can walk there first.",
+         "0.5 s", ["from the SOS tap to", "that neighbour's phone"], "".join(art), "".join(css),
+         "Chaar Minute: when a heart stops, it finds the trained neighbour who can walk there first. Half a second from SOS to their phone.")
+
+
+# ---------------------------------------------------------------- story rows
+# Name, small line, and a sentence. The part between *stars* is what a skimming reader should catch.
+ROWS = [
+    ("pytorch", "PyTorch", "C++ and CUDA",
+     "One negative number could make it *write outside its own memory.* Now it stops with an error."),
+    ("nemoclaw", "NVIDIA NemoClaw", "TypeScript, 4 merged PRs",
+     "A machine out of memory *looked like a bug in the code.* Now the tests can tell them apart."),
+    ("duckdb", "DuckDB", "C++, 2 merged PRs",
+     "A query came back with *0 rows. The right answer was 5,000.* Now that's what you get."),
+    ("grafana", "Grafana", "Go",
+     "It threw away the tags that show *where a MySQL query came from.* Now they reach the database."),
+    ("amazon", "Top 10 in India", "Amazon ML Challenge 2026",
+     "10 million messy records, 1.7 million real businesses. *Three of us matched them.*"),
+    ("accenture", "Accenture", "Software intern, May to July 2026",
+     "Java services that bring new suppliers on board. *Failed messages get recovered,* duplicates do nothing."),
+    ("paper", "Research paper", "In preparation",
+     "Trim an LLM's memory and it can *keep thinking and never answer.* I'm working out why, and how to fix it."),
+]
+THEMES = {"dark": ("#F0F6FC", "#9BA5B0", "#30363D", CORAL), "light": ("#1F2328", "#59636E", "#D1D9E0", "#D8421C")}
+
+
+def rich(s, x, y, size, width, leading, plain, bright):
+    """Wrapped text where *starred* words are bolder and brighter. Returns the drawing and the line count."""
+    words, on = [], False
+    for part in s.split("*"):
+        words += [(w, on) for w in part.split()]
+        on = not on
+    space, lines, line, used = measure("n n", size) - measure("nn", size), [], [], 0
+    for word, strong in words:
+        w = measure(word, size, "strong" if strong else "body")
+        if line and used + w > width:
+            lines.append(line)
+            line, used = [], 0
+        line.append((word, strong, used))
+        used += w + space
+    lines.append(line)
+    out = [text(word, x + dx, y + i * leading, size, bright if strong else plain, "strong" if strong else "body")
+           for i, ln in enumerate(lines) for word, strong, dx in ln]
+    return "".join(out), len(lines)
+
+
+def row(key, name, small, story, link, first):
+    for theme, (bright, plain, line, accent) in THEMES.items():
+        line = "none" if first else line          # GitHub already draws one under the heading
+        arrow = lambda x, y: (f'<path d="M{x} {y}h15m-6-6l6 6l-6 6" fill="none" stroke="{accent}" stroke-width="2.6" '
+                              f'stroke-linecap="round" stroke-linejoin="round"/>') if link else ""
+        # wide: name on the left, story on the right
+        story_svg, n = rich(story, 340, 41, 18.5, 466, 26, plain, bright)
+        if n > 2:
+            raise ValueError(f"{key}: {n} lines")
+        svg(f"row-{key}-{theme}.svg", 846, 92,
+            f'<rect width="846" height="1.2" fill="{line}"/>' + text(name, 0, 43, 28, bright, "display")
+            + text(small, 1, 68, 15.5, plain, "body") + story_svg + arrow(828, 47), "", f"{name}. {story.replace('*', '')}")
+        # narrow: story under the name
+        story_svg, n = rich(story, 0, 89, 18, 340, 25, plain, bright)
+        h = 89 + (n - 1) * 25 + 24
+        svg(f"row-{key}-narrow-{theme}.svg", 343, h,
+            f'<rect width="343" height="1.2" fill="{line}"/>' + text(name, 0, 37, 26, bright, "display")
+            + text(small, 1, 60, 15.5, plain, "body") + story_svg + arrow(325, 29), "", f"{name}. {story.replace('*', '')}")
+
+
+# ---------------------------------------------------------------- toolbox
+def toolbox(name, w, lines, pad, gap):
+    """Every line is set as large as it can be and still fit, so the block has straight edges on both sides."""
+    y, body = pad, []
+    for words, colour in lines:
+        natural = sum(measure(t, 100, "display") for t in words) + 42 * (len(words) - 1)
+        size = 100 * (w - 2 * pad) / natural
+        y += size * .72
+        x = pad
+        for t in words:
+            body.append(text(t, x, y, size, colour, "display"))
+            x += measure(t, size, "display") + size * .42
+        y += gap
+    h = round(y - gap + pad)
+    svg(name, w, h, f'<rect width="{w}" height="{h}" fill="{NIGHT}"/>' + "".join(body), "",
+        "Tools: " + ", ".join(t for words, _ in lines for t in words), 20)
 
 
 # ---------------------------------------------------------------- buttons
@@ -373,7 +450,17 @@ if __name__ == "__main__":
     raft_kv()
     nightjar()
     chaar_minute()
+    for r in ROWS:
+        row(*r, link=r[0] in ("pytorch", "nemoclaw", "duckdb", "grafana"), first=r[0] in ("pytorch", "amazon"))
+    toolbox("tools.svg", 846, [
+        (["Python", "C++", "Go", "Java", "TypeScript"], CREAM),
+        (["PyTorch", "vLLM", "CUDA", "Triton", "Transformers"], CORAL),
+        (["gRPC", "FastAPI", "Spring Boot", "ClickHouse", "DynamoDB"], HAZE),
+        (["AWS", "Docker", "Linux", "OpenTelemetry", "Prometheus"], SOFT)], 34, 24)
+    toolbox("tools-narrow.svg", 343, [
+        (["Python", "C++", "Go"], CREAM), (["Java", "TypeScript"], CREAM),
+        (["PyTorch", "vLLM", "CUDA"], CORAL), (["Triton", "Transformers"], CORAL),
+        (["gRPC", "FastAPI", "DynamoDB"], HAZE), (["Spring Boot", "ClickHouse"], HAZE),
+        (["AWS", "Docker", "Linux"], SOFT), (["OpenTelemetry", "Prometheus"], SOFT)], 22, 15)
     button("linkedin.svg", "Connect on LinkedIn", CORAL, NIGHT)
     button("email.svg", "Email me", COBALT, "#FFFFFF")
-    for f in sorted(OUT.glob("*.svg")):
-        print(f"{f.name:22} {f.stat().st_size / 1024:6.1f} KB")
