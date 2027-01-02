@@ -3,7 +3,8 @@
     pip install fonttools brotli uharfbuzz
     python tools/build_assets.py
 
-Change a number in RATINGS (or a card's text), run it, commit assets/.
+The banner and the text rows are here; the animated scenes are in tools/scenes.py.
+Change a number in RATINGS (or a scene's text), run it, commit assets/.
 All lettering is converted to outlines, so it looks the same on every device.
 """
 import io
@@ -136,10 +137,30 @@ def hero(name, w, h, L):
         ".lit{stroke-dasharray:1;animation:draw 1.9s cubic-bezier(.6,0,.2,1) both}"
         ".tag{animation:show .6s ease-out both}"
         ".star{animation:blink 5s ease-in-out infinite}"
+        # a light climbs each ridge, the sky moves, the sun breathes
+        "@keyframes climb{0%{stroke-dashoffset:.05;opacity:0}5%{opacity:1}46%{opacity:1}52%,100%{stroke-dashoffset:-1;opacity:0}}"
+        ".spark{stroke-dasharray:.05 2;animation:climb 7s cubic-bezier(.4,0,.5,1) infinite both}"
+        "@keyframes ping{0%{transform:scale(1);opacity:.9}45%,100%{transform:scale(4.2);opacity:0}}"
+        ".ping{transform-box:fill-box;transform-origin:center;animation:ping 7s ease-out infinite both}"
+        "@keyframes breathe{50%{transform:scale(1.13)}}"
+        ".halo{transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}"
+        "@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(70px)}}"
+        ".aurora{animation:drift 13s ease-in-out infinite alternate}.mist{animation:drift 17s ease-in-out infinite alternate-reverse}"
+        "@keyframes meteor{0%{transform:none;opacity:0}1.5%{opacity:1}8%{transform:translate(-330px,150px);opacity:0}100%{transform:translate(-330px,150px);opacity:0}}"
+        ".meteor{opacity:0;animation:meteor 11s ease-in infinite both}"
+        "@keyframes glide{0%{transform:translate(-20px,30px);opacity:0}8%,84%{opacity:1}100%{transform:translate(330px,-64px);opacity:0}}"
+        ".birds{animation:glide 24s linear infinite}"
+        "@keyframes wing{50%{transform:scaleY(.25)}}.wing{transform-box:fill-box;transform-origin:50% 100%;animation:wing 1s ease-in-out infinite}"
     ]
     b = [f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{NIGHT}"/>'
-         f'<stop offset=".62" stop-color="#1C2F98"/><stop offset="1" stop-color="{COBALT}"/></linearGradient></defs>',
+         f'<stop offset=".62" stop-color="#1C2F98"/><stop offset="1" stop-color="{COBALT}"/></linearGradient>'
+         + "".join(f'<radialGradient id="au{i}"><stop stop-color="{c}" stop-opacity="{o}"/><stop offset=".45" stop-color="{c}" stop-opacity="{o * .5:.2f}"/>'
+                   f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>' for i, (c, o) in enumerate(((HAZE, .5), ("#9B7BFF", .5), (CORAL, .34))))
+         + f'<radialGradient id="fog"><stop stop-color="{SOFT}" stop-opacity=".34"/><stop offset="1" stop-color="{SOFT}" stop-opacity="0"/></radialGradient></defs>',
          f'<rect width="{w}" height="{h}" fill="url(#sky)"/>']
+    for i, (ax, ay, rx, ry, lean) in enumerate(L["aurora"]):
+        b.append(f'<g transform="rotate({lean} {ax} {ay})"><ellipse class="aurora" style="animation-duration:{11 + i * 3}s" '
+                 f'cx="{ax}" cy="{ay}" rx="{rx}" ry="{ry}" fill="url(#au{i % 3})"/></g>')
     for _ in range(L["stars"]):
         x, y = rng.uniform(20, w - 20), rng.uniform(16, L["star_floor"])
         if any(ax <= x <= bx and ay <= y <= by for ax, ay, bx, by in L["quiet"]):
@@ -147,9 +168,14 @@ def hero(name, w, h, L):
         b.append(f'<circle class="star" style="animation-delay:-{rng.uniform(0, 5):.1f}s" cx="{x:.0f}" cy="{y:.0f}" '
                  f'r="{rng.choice([1.2, 1.6, 2.2])}" fill="{CREAM}" opacity=".75"/>')
     sx, sy, sr = L["sun"]
-    b.append(f'<g class="sun"><circle cx="{sx}" cy="{sy}" r="{sr * 1.34:.0f}" fill="{CORAL}" opacity=".13"/>'
-             f'<circle cx="{sx}" cy="{sy}" r="{sr * 1.15:.0f}" fill="{CORAL}" opacity=".2"/>'
+    for i, (mx0, my0) in enumerate(L["meteors"]):
+        b.append(f'<g class="meteor" style="animation-delay:{2.5 + i * 4.7}s"><path d="M{mx0} {my0}l58 -26" stroke="{CREAM}" stroke-width="2.6" stroke-linecap="round"/></g>')
+    b.append(f'<g class="sun"><circle class="halo" cx="{sx}" cy="{sy}" r="{sr * 1.34:.0f}" fill="{CORAL}" opacity=".13"/>'
+             f'<circle class="halo" style="animation-delay:-1.2s" cx="{sx}" cy="{sy}" r="{sr * 1.15:.0f}" fill="{CORAL}" opacity=".2"/>'
              f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{CORAL}"/></g>')
+    flock = "".join(f'<path class="wing" style="animation-delay:-{d}s" d="M{dx - q} {dy}q{q * .5} {-q * .8} {q} 0q{q * .5} {-q * .8} {q} 0" fill="none" stroke="{NIGHT}" '
+                    f'stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' for dx, dy, q, d in ((0, 0, 13, 0), (-34, 15, 10, .3), (-30, -17, 9, .6)))
+    b.append(f'<g transform="translate({sx - sr * 1.1:.0f} {sy - sr * .42:.0f})"><g class="birds">{flock}</g></g>')
 
     tags = []
     for i, m in enumerate(L["peaks"]):
@@ -166,16 +192,21 @@ def hero(name, w, h, L):
         b.append(f'<polygon fill="{NIGHT}" opacity=".26" points="{pts([summit] + spine + [(w + 10, h)] + right[::-1])}"/>')
         b.append(f'<polyline class="lit" style="animation-delay:{.35 + i * .25:.2f}s" pathLength="1" fill="none" '
                  f'stroke="{CREAM}" stroke-width="{L["line"]}" stroke-linejoin="round" stroke-linecap="round" points="{pts(climb)}"/>')
+        b.append(f'<polyline class="spark" style="animation-delay:{3 + i * 1.1:.1f}s" pathLength="1" fill="none" stroke="{CORAL}" '
+                 f'stroke-width="{L["line"] * 2.3:.1f}" stroke-linejoin="round" stroke-linecap="round" points="{pts(climb)}"/>')
         tx, ty, anchor = m["tag"]
         big, small = L["tag_size"]
         tags.append(
             f'<g class="tag" style="animation-delay:{1.7 + i * .25:.2f}s">'
+            f'<circle class="ping" style="animation-delay:{6.4 + i * 1.1:.1f}s" cx="{summit[0]:.1f}" cy="{summit[1]:.1f}" r="{L["line"] * 2.3:.1f}" fill="none" stroke="{CREAM}" stroke-width="2"/>'
             f'<circle cx="{summit[0]:.1f}" cy="{summit[1]:.1f}" r="{L["line"] * 2.3:.1f}" fill="{CREAM}"/>'
             f'<circle cx="{summit[0]:.1f}" cy="{summit[1]:.1f}" r="{L["line"] * 1.1:.1f}" fill="{NIGHT}"/>'
             + text(m["value"], tx, ty, big, CREAM, "display", anchor)
             + text(m["label"], tx, ty + small * 1.32, small, CREAM, "strong", anchor) + "</g>")
 
     band = L["band"]
+    for fx, fy, rx, ry in L["fog"]:
+        b.append(f'<ellipse class="mist" cx="{fx}" cy="{fy}" rx="{rx}" ry="{ry}" fill="url(#fog)"/>')
     hills = [(-10, band + 16)] + crag(rng, (-10, band + 16), (w * .3, band - 10), 5, 7) + \
         crag(rng, (w * .3, band - 10), (w * .72, band + 14), 6, 8) + crag(rng, (w * .72, band + 14), (w + 10, band - 14), 5, 7)
     b.append(f'<polygon fill="{NIGHT}" points="{pts(hills + [(w + 10, h), (-10, h)])}"/>')
@@ -215,6 +246,8 @@ def hero(name, w, h, L):
 HERO_WIDE = dict(
     scale=(176, 604), stars=60, star_floor=230, quiet=[(0, 40, 560, 420), (570, 120, 850, 240), (900, 40, 1160, 120)],
     sun=(918, 268, 136), line=3.4, radius=24, margin=56,
+    aurora=[(240, 40, 520, 92, -7), (640, 120, 430, 84, -14), (930, 250, 380, 250, 0), (1060, 30, 420, 84, 9)], meteors=[(700, 46), (1130, 60)],
+    fog=[(250, 520, 330, 42), (700, 500, 300, 46), (1060, 486, 260, 40)],
     peaks=[
         dict(key="leetcode", x=(590, 1016), left=530, valley=(1130, 330), right=300, fill=HAZE,
              value="2,824", label="LeetCode, top 0.04%", tag=(1040, 82, "middle")),
@@ -230,6 +263,8 @@ HERO_WIDE = dict(
 HERO_NARROW = dict(
     scale=(536, 850), stars=60, star_floor=500, quiet=[(0, 40, 600, 440), (300, 440, 600, 520), (40, 490, 250, 570)],
     sun=(392, 632, 112), line=3.4, radius=20, margin=36,
+    aurora=[(180, 30, 420, 90, -8), (420, 380, 380, 90, -12), (392, 600, 300, 230, 0), (60, 480, 300, 80, 10)], meteors=[(520, 40), (560, 420)],
+    fog=[(150, 784, 230, 36), (440, 770, 230, 40)],
     peaks=[
         dict(key="leetcode", x=(130, 440), left=770, valley=(540, 660), right=640, fill=HAZE,
              value="2,824", label="LeetCode, top 0.04%", tag=(566, 464, "end")),
@@ -245,124 +280,14 @@ HERO_NARROW = dict(
 )
 
 
-# ---------------------------------------------------------------- project cards
-CW, CH = 412, 300
-
-
-def card(name, title, blurb, number, caption, art, css, alt):
-    """What it is, in one sentence. Then the number that proves it."""
-    body = [f'<rect width="{CW}" height="{CH}" fill="{NIGHT}"/>', art,
-            text(title, 24, 48, 28, CREAM, "display"),
-            paragraph(blurb, 24, 79, 17, SOFT, CW - 46, 23, max_lines=3),
-            text(number, 23, 232, 46, CREAM, "display", track=-1)]
-    for i, line in enumerate(caption):
-        body.append(text(line, 24, 256 + i * 19, 14.5, SOFT, "body"))
-    svg(name, CW, CH, "".join(body), css, alt, 16)
-
-
-def infer_engine():
-    """Continuous batching: when one request finishes, the next one takes its lane at once."""
-    rng = random.Random(5)
-    colours = [CREAM, HAZE, CORAL, COBALT]
-    art, css = [], ["@keyframes tok{0%,4%{opacity:.08}7%,86%{opacity:1}96%,100%{opacity:.08}}"
-                    ".t{animation:tok 9s linear infinite}"]
-    x0, y0, step = 238, 158, 15
-    for lane in range(8):
-        col, k = 0, lane
-        while col < 10:
-            run = min(rng.randint(3, 6), 10 - col)
-            for c in range(col, col + run):
-                art.append(f'<rect class="t" style="animation-delay:{c * .42 + lane * .05 - 4.4:.2f}s" x="{x0 + c * step}" '
-                           f'y="{y0 + lane * step}" width="12" height="12" rx="2.5" fill="{colours[k % 4]}"/>')
-            col += run
-            k += rng.choice([1, 2, 3])
-    card("inferengine.svg", "InferEngine",
-         "An LLM server that speaks OpenAI's API, with a batching scheduler I wrote.",
-         "98.8%", ["of raw vLLM speed, with", "vLLM running underneath"], "".join(art), "".join(css),
-         "InferEngine: an LLM server that speaks OpenAI's API. 98.8% of raw vLLM speed with vLLM running underneath.")
-
-
-def raft_kv():
-    """Five nodes. The leader sends heartbeats, dies, and a follower takes over."""
-    cx, cy, r = 318, 220, 54
-    n = [(cx + r * math.sin(2 * math.pi * i / 5), cy - r * math.cos(2 * math.pi * i / 5)) for i in range(5)]
-    css = ["@keyframes a{0%,44%{opacity:1}48%,96%{opacity:0}100%{opacity:1}}"
-           "@keyframes b{0%,46%{opacity:0}50%,94%{opacity:1}98%,100%{opacity:0}}"
-           ".a{animation:a 9s linear infinite}.b{opacity:0;animation:b 9s linear infinite}"]
-    art = [f'<line x1="{n[i][0]:.1f}" y1="{n[i][1]:.1f}" x2="{n[j][0]:.1f}" y2="{n[j][1]:.1f}" stroke="{COBALT}" stroke-width="1.5"/>'
-           for i in range(5) for j in range(i + 1, 5)]
-    for lead, cls in ((0, "a"), (2, "b")):
-        for j in range(5):
-            if j == lead or (cls == "b" and j == 0):
-                continue
-            dx, dy = n[j][0] - n[lead][0], n[j][1] - n[lead][1]
-            key = f"p{lead}{j}"
-            css.append(f"@keyframes {key}{{to{{transform:translate({dx:.1f}px,{dy:.1f}px)}}}}"
-                       f".{key}{{animation:{key} 1.125s ease-in-out infinite}}")
-            art.append(f'<g class="{cls}"><circle class="{key}" cx="{n[lead][0]:.1f}" cy="{n[lead][1]:.1f}" r="4" fill="{CREAM}"/></g>')
-    for x, y in n:
-        art.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="{DEEP}" stroke="{HAZE}" stroke-width="2.5"/>')
-    for i, cls in ((0, "a"), (2, "b")):
-        art.append(f'<circle class="{cls}" cx="{n[i][0]:.1f}" cy="{n[i][1]:.1f}" r="13.5" fill="{CORAL}"/>')
-    x, y = n[0]
-    art.append(f'<path class="b" d="M{x - 6:.1f} {y - 6:.1f}l12 12m0-12l-12 12" stroke="{CORAL}" stroke-width="3.5" stroke-linecap="round"/>')
-    card("raftkv.svg", "RaftKV",
-         "A database that keeps going when its leader dies. Raft from scratch, in Go.",
-         "51K/s", ["reads from a five-node", "cluster on one laptop"], "".join(art), "".join(css),
-         "RaftKV: a database that keeps going when its leader dies. Raft from scratch, in Go. 51 thousand reads a second.")
-
-
-def nightjar():
-    """75 test files. 69 light up as they are merged, 6 are refused."""
-    refused = {8, 21, 34, 47, 59, 70}
-    css = ["@keyframes on{0%{opacity:.1}3%,93%{opacity:1}100%{opacity:.1}}.f{animation:on 12s linear infinite both}"]
-    art, k = [], 0
-    for i in range(75):
-        x, y = 238 + (i % 15) * 10.2, 158 + (i // 15) * 24
-        if i in refused:
-            art.append(f'<rect x="{x + .9:.1f}" y="{y + .9:.1f}" width="5.8" height="18.2" rx="1.8" fill="none" stroke="{CORAL}" stroke-width="1.8"/>')
-        else:
-            art.append(f'<rect class="f" style="animation-delay:{k * .085 - 6.2:.2f}s" x="{x:.1f}" y="{y:.1f}" width="7.6" height="20" rx="2" fill="{CREAM}"/>')
-            k += 1
-    card("nightjar.svg", "Nightjar",
-         "AI agents that do the migration nobody wants to do, and refuse what they can't prove.",
-         "69 of 75", ["test files moved in 6 hours,", "alone, for $3.43"], "".join(art), "".join(css),
-         "Nightjar: AI agents that moved 69 of 75 test files from Jest to Vitest in six hours, alone, for 3.43 dollars.")
-
-
-def chaar_minute():
-    """An SOS goes out; the neighbour who can walk there first starts walking."""
-    css = ["@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.5);opacity:0}}"
-           "@keyframes walk{0%,12%{stroke-dashoffset:1}62%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}"
-           ".ring{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}"
-           ".walk{stroke-dasharray:1;animation:walk 8s ease-in-out -5s infinite}"]
-    art = ['<clipPath id="map"><path d="M232 162a16 16 0 0 1 16-16H412V300H232z"/></clipPath><g clip-path="url(#map)">'
-           f'<rect x="232" y="146" width="180" height="154" fill="{DEEP}" opacity=".55"/>'
-           f'<path fill="none" stroke="{NIGHT}" stroke-width="9" d="M232 186H412M232 232H412M232 276H412M262 146V300M312 146V300M362 146V300M312 232L262 276"/>']
-    sos, who = (362, 186), (262, 262)
-    art.append(f'<path class="walk" pathLength="1" fill="none" stroke="{CREAM}" stroke-width="5" stroke-linejoin="round" '
-               f'd="M{who[0]} {who[1]}V232H312V186H{sos[0]}"/>')
-    for x, y in ((362, 254), (312, 276), (396, 232)):
-        art.append(f'<circle cx="{x}" cy="{y}" r="6" fill="{NIGHT}" stroke="{HAZE}" stroke-width="2.5"/>')
-    for d in (0, .8, 1.6):
-        art.append(f'<circle class="ring" style="animation-delay:-{d}s" cx="{sos[0]}" cy="{sos[1]}" r="15" fill="none" stroke="{CORAL}" stroke-width="2.5"/>')
-    art.append(f'<circle cx="{sos[0]}" cy="{sos[1]}" r="13" fill="{CORAL}"/>'
-               f'<path d="M{sos[0]} {sos[1] - 6}v12m-6-6h12" stroke="{CREAM}" stroke-width="3.5" stroke-linecap="round"/>'
-               f'<circle cx="{who[0]}" cy="{who[1]}" r="9" fill="{CREAM}"/></g>')
-    card("chaar-minute.svg", "Chaar Minute",
-         "When a heart stops, it finds the trained neighbour who can walk there first.",
-         "0.5 s", ["from the SOS tap to", "that neighbour's phone"], "".join(art), "".join(css),
-         "Chaar Minute: when a heart stops, it finds the trained neighbour who can walk there first. Half a second from SOS to their phone.")
-
-
 # ---------------------------------------------------------------- story rows
 # Name, small line, and a sentence. The part between *stars* is what a skimming reader should catch.
 ROWS = [
-    ("pytorch", "PyTorch", "C++ and CUDA",
+    ("pytorch", "PyTorch", "C++ and CUDA, 2 merged PRs",
      "One negative number could make it *write outside its own memory.* Now it stops with an error."),
     ("nemoclaw", "NVIDIA NemoClaw", "TypeScript, 4 merged PRs",
      "A machine out of memory *looked like a bug in the code.* Now the tests can tell them apart."),
-    ("duckdb", "DuckDB", "C++, 2 merged PRs",
+    ("duckdb", "DuckDB", "C++, 3 merged PRs",
      "A query came back with *0 rows. The right answer was 5,000.* Now that's what you get."),
     ("grafana", "Grafana", "Go",
      "It threw away the tags that show *where a MySQL query came from.* Now they reach the database."),
@@ -416,24 +341,6 @@ def row(key, name, small, story, link, first):
             + text(small, 1, 60, 15.5, plain, "body") + story_svg + arrow(325, 29), "", f"{name}. {story.replace('*', '')}")
 
 
-# ---------------------------------------------------------------- toolbox
-def toolbox(name, w, lines, pad, gap):
-    """Every line is set as large as it can be and still fit, so the block has straight edges on both sides."""
-    y, body = pad, []
-    for words, colour in lines:
-        natural = sum(measure(t, 100, "display") for t in words) + 42 * (len(words) - 1)
-        size = 100 * (w - 2 * pad) / natural
-        y += size * .72
-        x = pad
-        for t in words:
-            body.append(text(t, x, y, size, colour, "display"))
-            x += measure(t, size, "display") + size * .42
-        y += gap
-    h = round(y - gap + pad)
-    svg(name, w, h, f'<rect width="{w}" height="{h}" fill="{NIGHT}"/>' + "".join(body), "",
-        "Tools: " + ", ".join(t for words, _ in lines for t in words), 20)
-
-
 # ---------------------------------------------------------------- buttons
 def button(name, label, bg, fg):
     h, size = 44, 17
@@ -443,24 +350,13 @@ def button(name, label, bg, fg):
 
 
 if __name__ == "__main__":
+    import scenes
+
     OUT.mkdir(exist_ok=True)
     hero("hero.svg", 1200, 660, HERO_WIDE)
     hero("hero-narrow.svg", 600, 988, HERO_NARROW)
-    infer_engine()
-    raft_kv()
-    nightjar()
-    chaar_minute()
     for r in ROWS:
         row(*r, link=r[0] in ("pytorch", "nemoclaw", "duckdb", "grafana"), first=r[0] in ("pytorch", "amazon"))
-    toolbox("tools.svg", 846, [
-        (["Python", "C++", "Go", "Java", "TypeScript"], CREAM),
-        (["PyTorch", "vLLM", "CUDA", "Triton", "Transformers"], CORAL),
-        (["gRPC", "FastAPI", "Spring Boot", "ClickHouse", "DynamoDB"], HAZE),
-        (["AWS", "Docker", "Linux", "OpenTelemetry", "Prometheus"], SOFT)], 34, 24)
-    toolbox("tools-narrow.svg", 343, [
-        (["Python", "C++", "Go"], CREAM), (["Java", "TypeScript"], CREAM),
-        (["PyTorch", "vLLM", "CUDA"], CORAL), (["Triton", "Transformers"], CORAL),
-        (["gRPC", "FastAPI", "DynamoDB"], HAZE), (["Spring Boot", "ClickHouse"], HAZE),
-        (["AWS", "Docker", "Linux"], SOFT), (["OpenTelemetry", "Prometheus"], SOFT)], 22, 15)
+    scenes.draw_all()
     button("linkedin.svg", "Connect on LinkedIn", CORAL, NIGHT)
     button("email.svg", "Email me", COBALT, "#FFFFFF")
